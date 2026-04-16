@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Booking Confirmed</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>✅ Movie Booked Successfully</h1>
+        <div id="ticketDetails"></div>
+        <button onclick="window.location.href='index.html'">Book Another Ticket</button>
+    </div>
+
+   <script>
+    const data = JSON.parse(localStorage.getItem('ticketData'));
+
+    if (data) {
+        document.getElementById('ticketDetails').innerHTML = `
+            <p><b>Movie:</b> ${data.movie}</p>
+            <p><b>Name:</b> ${data.customer}</p>
+            <p><b>Seats:</b> ${data.seats}</p>
+            <p><b>Screen:</b> ${data.screen ? data.screen : "Not Selected"}</p>
+        `;
+    } else {
+        document.getElementById('ticketDetails').innerHTML = `
+            <p>No booking data found.</p>
+        `;
+    }
+</script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>All Bookings</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>📋 All Bookings</h1>
+
+        <div id="bookingList"></div>
+
+        <button onclick="window.location.href='index.html'">
+            ⬅ Back to Home
+        </button>
+    </div>
+
+    <script>
+        async function loadBookings() {
+            try {
+                const res = await fetch('/bookings');
+                const data = await res.json();
+
+                let output = '';
+
+                if (data.length === 0) {
+                    output = "<p>No bookings yet.</p>";
+                } else {
+                    data.forEach(b => {
+                        output += `
+                            <div style="background:white;padding:15px;margin:10px 0;border-radius:10px;">
+                                <b>🎬 ${b.movie_name}</b><br>
+                                👤 ${b.customer_name}<br>
+                                🖥️ ${b.screen}<br>
+                                💺 ${b.seats}<br><br>
+                                <button onclick="deleteBooking(${b.id})">Cancel</button>
+                            </div>
+                        `;
+                    });
+                }
+
+                document.getElementById('bookingList').innerHTML = output;
+
+            } catch (err) {
+                console.log("Error loading bookings");
+            }
+        }
+
+        async function deleteBooking(id) {
+            await fetch(`/delete/${id}`, { method: 'DELETE' });
+            loadBookings();
+        }
+
+        loadBookings();
+    </script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Movie Ticket Booking</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🎬 Book My Movie</h1>
+
+        <input type="text" id="movie" placeholder="Enter Movie Name">
+        <input type="text" id="customer" placeholder="Enter Your Name">
+
+        <div class="screen-select">
+            <label>Select Screen:</label>
+            <select id="screenSelect">
+                <option value="">Choose Screen</option>
+                <option value="S1">S1</option>
+                <option value="S2">S2</option>
+                <option value="S3">S3</option>
+            </select>
+        </div>
+
+        <div class="seats" id="seatContainer"></div>
+
+        <p>Selected Seats: <span id="selectedSeats"></span></p>
+
+        <button onclick="bookTicket()">Book Ticket</button>
+        <button onclick="window.location.href='bookings.html'">
+            View All Bookings
+        </button>
+    </div>
+    
+   <script src="script.js?v=2"></script>
+   
+</body>
+</html>
